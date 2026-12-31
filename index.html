@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MINOS: First Settlement</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MINOS: First Settlement</title>
 <meta name="description" content="A dramatic pixel-art fantasy adventure at the gates of a fallen city."><meta property="og:title" content="MINOS: First Settlement"><meta property="og:description" content="A dramatic pixel-art fantasy adventure at the gates of a fallen city."><meta property="og:image" content="cover.png">
 <style>html,body{margin:0;height:100%;background:#0b0a18}body{display:flex;align-items:center;justify-content:center;color:#e9dcc0;font:16px/1.5 Georgia,serif;background:#0b0a18 url(cover.png) center top/cover}main{width:min(420px,80vw);padding:20px 24px;background:rgba(8,8,20,.86);border:1px solid #a8823f;text-align:center;position:fixed;bottom:8vh}#b{height:8px;margin:14px 0 8px;background:#2a2536}#b i{display:block;height:100%;width:0;background:#d9a94e}button{font:inherit;color:inherit;background:none;border:1px solid #a8823f;padding:6px 18px;cursor:pointer;margin-top:8px}</style></head>
-<body><main><div id="t">กำลังโหลดเกม</div><div id="b"><i></i></div><div id="n">0%</div></main>
+<body><main><div id="t">Loading the game</div><div id="b"><i></i></div><div id="n">0%</div></main>
 <script>
-(async()=>{const parts=[["game-01.bin", 9437184], ["game-02.bin", 9437184], ["game-03.bin", 9437184], ["game-04.bin", 9437184], ["game-05.bin", 9437184], ["game-06.bin", 9437184], ["game-07.bin", 9437184], ["game-08.bin", 9426351]],total=75486639,ver='87',$=i=>document.getElementById(i),bar=$('b').firstChild;let got=0;
- const fail=(m)=>{$('t').textContent=m;$('n').innerHTML='';const b=document.createElement('button');b.textContent='ลองใหม่';b.onclick=()=>location.reload();$('n').append(b)};
+(async()=>{const parts=[["game-01.bin", 9437184], ["game-02.bin", 9437184], ["game-03.bin", 9437184], ["game-04.bin", 9437184], ["game-05.bin", 9437184], ["game-06.bin", 9437184], ["game-07.bin", 9437184], ["game-08.bin", 9437184], ["game-09.bin", 184251]],total=75681723,ver='90',$=i=>document.getElementById(i),bar=$('b').firstChild;let got=0;
+ const fail=(m)=>{$('t').textContent=m;$('n').innerHTML='';const b=document.createElement('button');b.textContent='Try again';b.onclick=()=>location.reload();$('n').append(b)};
  try{
-  if(typeof DecompressionStream==='undefined')return fail('เบราว์เซอร์นี้เก่าเกินไป ใช้ Chrome, Edge, Firefox หรือ Safari รุ่นใหม่');
+  if(typeof DecompressionStream==='undefined')return fail('This browser is too old. Please use a recent Chrome, Edge, Firefox or Safari.');
   const one=async(n,size)=>{for(let k=0;;k++){let mine=0;try{const r=await fetch('data/'+n+'?v='+ver);if(!r.ok)throw Error(r.status);const rd=r.body.getReader(),a=[];for(;;){const {done,value}=await rd.read();if(done)break;a.push(value);mine+=value.length;got+=value.length;const p=Math.min(100,got/total*100);bar.style.width=p+'%';$('n').textContent=Math.floor(p)+'%'}if(mine!==size)throw Error('size');return new Blob(a)}catch(e){got-=mine;if(k>2)throw e;await new Promise(f=>setTimeout(f,1000*(k+1)))}}};
   const out=[];for(let i=0;i<parts.length;i+=3)out.push(...await Promise.all(parts.slice(i,i+3).map(p=>one(...p))));
-  $('t').textContent='กำลังเปิดเกม';
+  $('t').textContent='Opening the game';
   const html=await new Response(new Blob(out).stream().pipeThrough(new DecompressionStream('gzip'))).text();
   document.open();document.write(html);document.close();
- }catch(e){console.error(e);fail(location.protocol==='file:'?'หน้านี้ต้องเปิดจากเว็บ ไม่ใช่จากไฟล์ในเครื่อง':'โหลดเกมไม่สำเร็จ เช็กอินเทอร์เน็ตแล้วลองใหม่')}
+ }catch(e){console.error(e);fail(location.protocol==='file:'?'This page has to be opened from the web, not from a file.':'The game did not load. Check your connection and try again.')}
 })();
 </script></body></html>
